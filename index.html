@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💘 Chat 3D - Amor & Romance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { 
+            font-family: 'Poppins', sans-serif; 
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #fecfef 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* ===== EFEITOS 3D ===== */
+        .card-3d {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 
+                0 8px 32px rgba(31, 38, 135, 0.2),
+                0 15px 45px rgba(255, 107, 157, 0.3),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .card-3d:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 
+                0 20px 50px rgba(255, 107, 157, 0.4),
+                0 30px 70px rgba(196, 69, 105, 0.3);
+        }
+
+        .btn-3d {
+            background: linear-gradient(145deg, #ff6b9d, #ff477e);
+            box-shadow: 
+                0 10px 20px rgba(255, 71, 126, 0.4),
+                0 6px 0 #c44569,
+                0 8px 15px rgba(0,0,0,0.15);
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-3d:active {
+            transform: translateY(4px);
+            box-shadow: 
+                0 2px 0 #c44569,
+                0 4px 10px rgba(255, 71, 126, 0.4);
+        }
+        .btn-3d::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        .btn-3d:hover::before {
+            left: 100%;
+        }
+
+        .user-card-3d {
+            background: linear-gradient(145deg, #ffffff, #f8f9fa);
+            box-shadow: 
+                0 10px 30px rgba(0,0,0,0.1),
+                0 5px 15px rgba(255, 107, 157, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+        }
+        .user-card-3d:hover {
+            transform: translateY(-5px) rotateX(5deg);
+            box-shadow: 
+                0 20px 40px rgba(255, 107, 157, 0.25),
+                0 10px 20px rgba(196, 69, 105, 0.15);
+            background: linear-gradient(145deg, #fff0f5, #ffe6f2);
+        }
+
+        .avatar-3d {
+            background: linear-gradient(145deg, #ff9a9e, #ff6b9d);
+            box-shadow: 
+                0 8px 20px rgba(255, 107, 157, 0.5),
+                inset 0 -5px 15px rgba(196, 69, 105, 0.4),
+                inset 0 5px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .header-3d {
+            background: linear-gradient(145deg, #ff6b9d, #c44569);
+            box-shadow: 
+                0 10px 30px rgba(196, 69, 105, 0.5),
+                0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .input-3d {
+            background: #fff;
+            box-shadow: 
+                inset 0 5px 10px rgba(0,0,0,0.05),
+                0 5px 15px rgba(255, 107, 157, 0.15);
+            border: 2px solid #ffc2d1;
+            transition: all 0.3s ease;
+        }
+        .input-3d:focus {
+            border-color: #ff6b9d;
+            box-shadow: 
+                0 0 0 5px rgba(255, 107, 157, 0.2),
+                0 10px 25px rgba(255, 107, 157, 0.2);
+            transform: scale(1.02);
+        }
+
+        .message-me-3d {
+            background: linear-gradient(145deg, #ff6b9d, #ff477e);
+            box-shadow: 
+                0 8px 20px rgba(255, 71, 126, 0.4),
+                0 4px 10px rgba(196, 69, 105, 0.2);
+        }
+        .message-them-3d {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            box-shadow: 
+                0 8px 20px rgba(0,0,0,0.1),
+                0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* ANIMAÇÕES */
+        @keyframes floatHeart {
+            0% { 
+                transform: translateY(100vh) scale(0) rotate(0deg); 
+                opacity: 1; 
+            }
+            100% { 
+                transform: translateY(-100px) scale(1) rotate(360deg); 
+                opacity: 0; 
+            }
+        }
+        .heart-float {
+            position: absolute;
+            font-size: 28px;
+            animation: floatHeart 5s linear infinite;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.8));
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 10px #ff6b9d); }
+            50% { filter: drop-shadow(0 0 25px #ff477e); }
+        }
+        .glow-effect {
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseStrong {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .pulse-strong {
+            animation: pulseStrong 1.5s infinite;
+        }
+
+        /* TELAS */
+        .screen {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+        .screen.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ESTADO VAZIO */
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #9ca3af;
+        }
+        .empty-state-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        /* STATUS ONLINE */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #d1fae5;
+            color: #065f46;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2);
+        }
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulseStrong 1.5s infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <!-- Corações flutuantes 3D -->
+    <div class="hearts-container fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- TELA INICIAL -->
+    <div id="telaInicial" class="screen active w-full max-w-md z-10">
+        <div class="card-3d rounded-3xl p-10 text-center">
+            <div class="text-8xl mb-6 glow-effect">💘</div>
+            <h1 class="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-pink-700 mb-3">
+                Chat Romance
+            </h1>
+            <p class="text-gray-500 text-lg mb-2">Converse em 3D com pessoas reais! ✨</p>
+            <p class="text-sm text-green-600 font-semibold mb-8">🔵 Digite seu nome e fique online instantaneamente</p>
+            
+            <div class="space-y-6">
+                <input 
+                    type="text" 
+                    id="nomeInput" 
+                    placeholder="Digite seu nome..." 
+                    class="input-3d w-full px-8 py-5 rounded-full text-xl outline-none"
+                >
+                <button 
+                    onclick="entrarChat()" 
+                    class="btn-3d w-full px-8 py-5 rounded-full text-white font-bold text-2xl uppercase tracking-wider"
+                >
+                    Ficar Online 🚀
+                </button>
+            </div>
+            <p class="text-sm text-pink-400 mt-8 opacity-80">💫 Design 3D Totalmente Interativo</p>
+        </div>
+    </div>
+
+    <!-- TELA DE USUÁRIOS -->
+    <div id="telaUsuarios" class="screen w-full max-w-5xl z-10">
+        <div class="card-3d rounded-3xl p-8">
+            <div class="text-center mb-6">
+                <h2 class="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-pink-700">
+                    👥 Pessoas Online
+                </h2>
+                <p class="text-gray-500 text-xl mt-2">Clique para iniciar um chat 3D privado</p>
+                
+                <!-- Mostra que VOCÊ está online -->
+                <div class="mt-4">
+                    <span class="status-badge">
+                        <span class="status-dot"></span>
+                        Você está online como: <span id="meuNomeExibicao" class="font-black"></span>
+                    </span>
+                </div>
+            </div>
+            <div id="listaUsuarios" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Aqui vão aparecer os usuários -->
+            </div>
+        </div>
+    </div>
+
+    <!-- TELA DO CHAT -->
+    <div id="telaChatPrivado" class="screen w-full max-w-3xl z-10">
+        <div class="card-3d rounded-3xl overflow-hidden">
+            <!-- Cabeçalho 3D -->
+            <div class="header-3d text-white p-5 flex items-center justify-between">
+                <button onclick="voltarParaLista()" class="text-xl font-bold hover:text-pink-200 transition">
+                    ← Voltar
+                </button>
+                <h3 id="nomeConversa" class="font-bold text-2xl">Conversando com...</h3>
+                <span class="pulse-strong text-2xl">💖</span>
+            </div>
+
+            <!-- Área de mensagens -->
+            <div id="areaMensagens" class="h-[60vh] overflow-y-auto p-6 space-y-4 bg-gradient-to-b from-pink-50 to-white"></div>
+
+            <!-- Input -->
+            <div class="p-5 bg-white border-t border-pink-100">
+                <div class="flex gap-3">
+                    <input 
+                        type="text" 
+                        id="inputMensagem" 
+                        placeholder="Escreva sua mensagem..." 
+                        onkeypress="if(event.key === 'Enter') enviarMensagemPrivada()"
+                        class="input-3d flex-1 px-6 py-4 rounded-full text-lg outline-none"
+                    >
+                    <button 
+                        onclick="enviarMensagemPrivada()" 
+                        class="btn-3d px-8 py-4 rounded-full text-white font-bold text-lg"
+                    >
+                        Enviar 💌
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let meuNome = '';
+        let nomeDestinatario = '';
+        const chaveUsuarios = 'usuariosOnlineChat3D';
+
+        // Criar corações flutuantes
+        function criarCoracao() {
+            const heart = document.createElement('div');
+            heart.className = 'heart-float';
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+            document.querySelector('.hearts-container').appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(criarCoracao, 600);
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function entrarChat() {
+            const nome = document.getElementById('nomeInput').value.trim();
+            if (!nome) {
+                alert('Digite seu nome para ficar online! 😊');
+                return;
+            }
+            meuNome = nome;
+
+            // 🔴 A MAGIA ACONTECE AQUI:
+            // Adiciona seu nome na lista de online AGORA MESMO
+            let lista = JSON.parse(localStorage.getItem(chaveUsuarios) || '[]');
+            
+            // Garante que seu nome está na lista
+            if (!lista.includes(meuNome)) {
+                lista.push(meuNome);
+                localStorage.setItem(chaveUsuarios, JSON.stringify(lista));
+            }
+
+            // Mostra seu nome na tela
+            document.getElementById('meuNomeExibicao').textContent = meuNome;
+
+            // Vai para lista
+            showScreen('telaUsuarios');
+            atualizarListaUsuarios();
+            setInterval(atualizarListaUsuarios, 1000);
+        }
+
+        function atualizarListaUsuarios() {
+            let lista = JSON.parse(localStorage.getItem(chaveUsuarios) || '[]');
+            const container = document.getElementById('listaUsuarios');
+            container.innerHTML = '';
+
+            // Filtra para mostrar só os OUTROS
+            const outrosUsuarios = lista.filter(nome => nome !== meuNome);
+
+            if (outrosUsuarios.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state col-span-2">
+                        <div class="empty-state-icon glow-effect">🕒</div>
+                        <h3 class="text-2xl font-bold text-gray-500 mb-2">Aguardando pessoas...</h3>
+                        <p class="text-lg">Você está online! Esperando alguém entrar...</p>
+                        <p class="text-sm text-green-600 mt-2 font-semibold">Quando outra pessoa colocar o nome, ela aparecerá aqui ✅</p>
+                    </div>
+                `;
+            } else {
+                outrosUsuarios.forEach(nome => {
+                    const div = document.createElement('div');
+                    div.className = 'user-card-3d p-6 rounded-2xl flex items-center gap-5 cursor-pointer';
+                    div.innerHTML = `
+                        <div class="avatar-3d w-20 h-20 rounded-full flex items-center justify-center text-white text-4xl font-black">
+                            ${nome.charAt(0).toUpperCase()}
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-2xl text-gray-800">${nome}</h4>
+                            <p class="text-green-500 font-semibold flex items-center gap-2">
+                                <span class="w-3 h-3 bg-green-400 rounded-full pulse-strong"></span> Online Agora
+                            </p>
+                        </div>
+                    `;
+                    div.onclick = () => abrirChatPrivado(nome);
+                    container.appendChild(div);
+                });
+            }
+        }
+
+        function abrirChatPrivado(nome) {
+            nomeDestinatario = nome;
+            document.getElementById('nomeConversa').textContent = `💬 ${nome}`;
+            showScreen('telaChatPrivado');
+            document.getElementById('areaMensagens').innerHTML = '';
+            setInterval(carregarMensagensPrivadas, 1000);
+        }
+
+        function voltarParaLista() {
+            showScreen('telaUsuarios');
+            document.getElementById('areaMensagens').innerHTML = '';
+        }
+
+        function getChaveConversa() {
+            return [meuNome, nomeDestinatario].sort().join('-');
+        }
+
+        function enviarMensagemPrivada() {
+            const texto = document.getElementById('inputMensagem').value.trim();
+            if (!texto || !nomeDestinatario) return;
+
+            const chave = getChaveConversa();
+            const mensagens = JSON.parse(localStorage.getItem(chave) || '[]');
+            
+            mensagens.push({
+                de: meuNome,
+                para: nomeDestinatario,
+                texto: texto,
+                hora: new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'})
+            });
+
+            localStorage.setItem(chave, JSON.stringify(mensagens));
+            document.getElementById('inputMensagem').value = '';
+            carregarMensagensPrivadas();
+        }
+
+        function carregarMensagensPrivadas() {
+            const chave = getChaveConversa();
+            const mensagens = JSON.parse(localStorage.getItem(chave) || '[]');
+            const container = document.getElementById('areaMensagens');
+            
+            container.innerHTML = '';
+            mensagens.forEach(msg => {
+                const souEu = msg.de === meuNome;
+                const div = document.createElement('div');
+                div.className = `flex ${souEu ? 'justify-end' : 'justify-start'}`;
+                div.innerHTML = `
+                    <div class="max-w-[75%] p-5 rounded-3xl ${souEu ? 'message-me-3d text-white' : 'message-them-3d text-gray-800'}">
+                        <p class="text-lg">${msg.texto}</p>
+                        <span class="text-xs opacity-70 block text-right mt-2">${msg.hora}</span>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // Quando fechar, sai da lista
+        window.addEventListener('beforeunload', () => {
+            let lista = JSON.parse(localStorage.getItem(chaveUsuarios) || '[]');
+            lista = lista.filter(nome => nome !== meuNome);
+            localStorage.setItem(chaveUsuarios, JSON.stringify(lista));
+        });
+    </script>
+</body>
+</html>
